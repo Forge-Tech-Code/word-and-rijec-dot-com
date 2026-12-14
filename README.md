@@ -3,7 +3,7 @@
 Static marketing site for **Word and Riječ** — English and Croatian language services: tutoring, language
 lessons, editing, proofreading and copywriting.
 
-React 18 + Vite 5 + Tailwind CSS 3, prerendered to static HTML with `vite-react-ssg` and deployed to GitHub
+React 19 + Vite 8 + Tailwind CSS 3, prerendered to static HTML with `vite-react-ssg` and deployed to GitHub
 Pages.
 
 ```bash
