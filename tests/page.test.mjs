@@ -214,4 +214,17 @@ describe('page: Word & Riječ in the browser', () => {
     await answer.waitFor({ state: 'hidden' })
     await page.close()
   })
+
+  test('W19 the Services submenu opens from the keyboard, and its links work', async () => {
+    const page = await open('/')
+    const child = page.locator('header nav li a').first()
+    await child.waitFor({ state: 'hidden' })
+    await page.locator('header nav a[aria-haspopup]').focus()
+    await child.waitFor({ state: 'visible' })
+    await page.keyboard.press('Tab')
+    assert.ok(await child.evaluate((el) => el === document.activeElement), 'Tab does not reach the submenu')
+    await page.keyboard.press('Enter')
+    assert.equal(new URL(page.url()).hash, await child.getAttribute('href'))
+    await page.close()
+  })
 })

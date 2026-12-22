@@ -7,7 +7,7 @@ import { useEffect, useRef } from 'react'
  * added once React mounts — so the prerendered HTML stays fully visible if
  * JavaScript never runs. Motion is disabled under prefers-reduced-motion.
  */
-export default function Reveal({ children, delay = 0, className = '' }) {
+export default function Reveal({ as: Tag = 'div', children, delay = 0, className = '' }) {
   const ref = useRef(null)
 
   useEffect(() => {
@@ -31,8 +31,8 @@ export default function Reveal({ children, delay = 0, className = '' }) {
   }, [])
 
   return (
-    <div ref={ref} className={`reveal ${className}`} style={delay ? { transitionDelay: `${delay}ms` } : undefined}>
+    <Tag ref={ref} className={`reveal ${className}`} style={delay ? { transitionDelay: `${delay}ms` } : undefined}>
       {children}
-    </div>
+    </Tag>
   )
 }

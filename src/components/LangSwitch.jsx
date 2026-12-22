@@ -27,7 +27,7 @@ export default function LangSwitch({ className = '' }) {
       href={otherHref}
       lang={localeTag[other]}
       hrefLang={localeTag[other]}
-      aria-label={t.switcher.aria}
+      aria-label={`${localeLabel[other]}, ${t.switcher.aria}`}
       className={`inline-flex items-center rounded-full border border-line px-2.5 py-1 font-sans text-[12px] font-bold tracking-[0.12em] uppercase text-ink-soft transition-colors duration-300 hover:text-pine hover:border-pine ${className}`}
     >
       {localeLabel[other]}

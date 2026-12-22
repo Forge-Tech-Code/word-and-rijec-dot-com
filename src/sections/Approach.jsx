@@ -20,12 +20,10 @@ export default function Approach() {
 
         <ol className="grid sm:grid-cols-3 gap-8 lg:gap-12">
           {t.approach.steps.map(({ title, body }, i) => (
-            <Reveal key={numerals[i]} delay={i * 90} className="h-full">
-              <li className="h-full flex flex-col gap-3 pt-6 border-t border-line">
-                <span className="font-display text-3xl text-dandelion-deep leading-none">{numerals[i]}</span>
-                <h3 className="font-title text-xl text-ink">{title}</h3>
-                <p className="font-sans text-[15px] text-ink-soft leading-[1.8]">{body}</p>
-              </li>
+            <Reveal as="li" key={numerals[i]} delay={i * 90} className="h-full flex flex-col gap-3 pt-6 border-t border-line">
+              <span className="font-display text-3xl text-dandelion-deep leading-none">{numerals[i]}</span>
+              <h3 className="font-title text-xl text-ink">{title}</h3>
+              <p className="font-sans text-[15px] text-ink-soft leading-[1.8]">{body}</p>
             </Reveal>
           ))}
         </ol>
