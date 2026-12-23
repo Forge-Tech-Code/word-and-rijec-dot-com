@@ -26,7 +26,7 @@ npm run build    # prerender to dist/ via vite-react-ssg
 npm run preview  # serve the built dist/ locally
 ```
 
-There is no test suite, no linter and no typechecker. `npm run build` is the only gate — it prerenders
+There is no linter and no typechecker. `npm run build && npm test` is the gate (see "Tests"). The build prerenders
 **both** pages (`dist/index.html` and `dist/hr/index.html`), so a runtime error in a component fails the
 build rather than appearing in the browser. The same-shape check on the two dictionaries rides on that:
 see "Two languages".
