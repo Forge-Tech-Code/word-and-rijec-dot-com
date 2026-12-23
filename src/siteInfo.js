@@ -44,6 +44,6 @@ export const site = {
 
   // The file name NN 132/2026 prescribes for public/cjenik/cjenik.xml, given to
   // the download; the URL itself must never change. See CLAUDE.md → Price list.
-  // MATICNI_BROJ and ADRESA are placeholders: do not deploy until they are in.
-  priceListName: 'MATICNI_BROJ_JEZICNE_USLUGE_ADRESA_01_USLUGE_1_20261214_1900.xml',
+  // Her number and address are still missing; live without them since 2026-12-23.
+  priceListName: 'JEZICNE_USLUGE_01_USLUGE_1_20261214_1900.xml',
 }

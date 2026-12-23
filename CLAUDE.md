@@ -445,8 +445,10 @@ appeared here.
 **The prescribed file name** is `site.priceListName` in `src/siteInfo.js`: registration number, kind of sales place,
 address, its designation, USLUGE, sequence number, `YYYYMMDD_HHMM`. The number is the matični broj for a sole trader and
 the OIB for a company; how she is registered is not known. The download uses the name, and an identical copy of the file
-is kept under it in `public/cjenik/arhiva/`. **`MATICNI_BROJ` and `ADRESA` are placeholders, and test W22 fails until they
-are filled in (rename the copy too). Deploys do not wait for tests, so do not merge to `main` before that.**
+is kept under it in `public/cjenik/arhiva/`. **The number and address are missing: the user chose to go live
+without them on 2026-12-23.** Until they are in, the file name does not meet the regulation, and test W22 reports it as a
+to-do without failing. When they arrive: `<number>_JEZICNE_USLUGE_<address>_01_…` in `priceListName`, rename the copy in
+`arhiva/`, and remove `todo` from W22.
 
 **To change a price** (live by 11:00 that day):
 1. Change `price` in `src/priceList.js`. Leave `base` and `baseDate` alone.
@@ -669,7 +671,7 @@ footer's price list link, and the Croatian service names in `src/priceList.js`.
 
 Still missing or provisional:
 
-- **The price list's registration number, address and base prices.** See **Price list**; do not deploy before they are in.
+- **The price list's registration number, address and base prices.** See **Price list**.
 
 - **`src/siteInfo.js`** — the email (`rebekahberkovic@gmail.com`) is real. No phone number and no social links; the
   footer and the contact section hide those fields while they are empty, so leaving them blank is safe.
