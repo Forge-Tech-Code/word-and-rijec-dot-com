@@ -48,7 +48,7 @@ const services = {
 function BasePrice({ id, t }) {
   const { base, baseDate = '2026-09-10' } = prices[id]
   return (
-    <span className="block font-sans font-normal text-[10px] leading-snug text-ink-soft/75">
+    <span className="block font-sans font-normal text-[10px] leading-snug text-ink-soft/55">
       {t.rates.priceOn} {t.rates.dates[baseDate]}: €{base}
     </span>
   )
