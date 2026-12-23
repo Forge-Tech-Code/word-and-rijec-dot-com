@@ -10,6 +10,7 @@ Pages.
 npm install
 npm run dev      # http://localhost:5173
 npm run build    # → dist/
+npm test         # checks dist/, so build first
 npm run preview  # serve dist/ locally
 ```
 
