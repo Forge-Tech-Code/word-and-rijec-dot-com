@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cjenik>
+  <usluga>
+    <naziv>Instrukcije iz engleskog ili hrvatskog – pojedinačni sat</naziv>
+    <maloprodajna_cijena valuta="EUR">15.00</maloprodajna_cijena>
+    <poseban_oblik_prodaje>ne</poseban_oblik_prodaje>
+    <bazna_cijena valuta="EUR">15.00</bazna_cijena>
+  </usluga>
+  <usluga>
+    <naziv>Instrukcije iz engleskog ili hrvatskog – paket od 5 sati</naziv>
+    <maloprodajna_cijena valuta="EUR">70.00</maloprodajna_cijena>
+    <poseban_oblik_prodaje>ne</poseban_oblik_prodaje>
+    <bazna_cijena valuta="EUR">70.00</bazna_cijena>
+  </usluga>
+  <usluga>
+    <naziv>Instrukcije iz engleskog ili hrvatskog – paket od 10 sati</naziv>
+    <maloprodajna_cijena valuta="EUR">135.00</maloprodajna_cijena>
+    <poseban_oblik_prodaje>ne</poseban_oblik_prodaje>
+    <bazna_cijena valuta="EUR">135.00</bazna_cijena>
+  </usluga>
+  <usluga>
+    <naziv>Individualni satovi engleskog ili hrvatskog – pojedinačni sat</naziv>
+    <maloprodajna_cijena valuta="EUR">30.00</maloprodajna_cijena>
+    <poseban_oblik_prodaje>ne</poseban_oblik_prodaje>
+    <bazna_cijena valuta="EUR">30.00</bazna_cijena>
+  </usluga>
+  <usluga>
+    <naziv>Individualni satovi engleskog ili hrvatskog – paket od 5 sati</naziv>
+    <maloprodajna_cijena valuta="EUR">140.00</maloprodajna_cijena>
+    <poseban_oblik_prodaje>ne</poseban_oblik_prodaje>
+    <bazna_cijena valuta="EUR">140.00</bazna_cijena>
+  </usluga>
+  <usluga>
+    <naziv>Individualni satovi engleskog ili hrvatskog – paket od 10 sati</naziv>
+    <maloprodajna_cijena valuta="EUR">270.00</maloprodajna_cijena>
+    <poseban_oblik_prodaje>ne</poseban_oblik_prodaje>
+    <bazna_cijena valuta="EUR">270.00</bazna_cijena>
+  </usluga>
+  <usluga>
+    <naziv>Grupni satovi engleskog ili hrvatskog – 2 osobe (po satu)</naziv>
+    <maloprodajna_cijena valuta="EUR">20.00</maloprodajna_cijena>
+    <poseban_oblik_prodaje>ne</poseban_oblik_prodaje>
+    <bazna_cijena valuta="EUR">20.00</bazna_cijena>
+  </usluga>
+  <usluga>
+    <naziv>Grupni satovi engleskog ili hrvatskog – 3 ili više osoba (po satu)</naziv>
+    <maloprodajna_cijena valuta="EUR">15.00</maloprodajna_cijena>
+    <poseban_oblik_prodaje>ne</poseban_oblik_prodaje>
+    <bazna_cijena valuta="EUR">15.00</bazna_cijena>
+  </usluga>
+  <usluga>
+    <naziv>Uređivanje i lektura – početna cijena (po kartici)</naziv>
+    <maloprodajna_cijena valuta="EUR">7.00</maloprodajna_cijena>
+    <poseban_oblik_prodaje>ne</poseban_oblik_prodaje>
+    <bazna_cijena valuta="EUR">7.00</bazna_cijena>
+  </usluga>
+</cjenik>

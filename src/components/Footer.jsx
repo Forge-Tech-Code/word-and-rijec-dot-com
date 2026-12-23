@@ -16,7 +16,7 @@ function exploreFor(t) {
 }
 
 export default function Footer() {
-  const { t } = useLang()
+  const { t, asset } = useLang()
   const explore = exploreFor(t)
 
   return (
@@ -43,6 +43,9 @@ export default function Footer() {
                 {label}
               </a>
             ))}
+            <a href={asset('cjenik/cjenik.xml')} download={site.priceListName} className="hover:text-pine transition-colors duration-300 w-fit">
+              {t.footer.priceList}
+            </a>
           </nav>
         </div>
 

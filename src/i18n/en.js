@@ -151,6 +151,10 @@ export default {
     from: 'from',
     perCard: 'per standard page',
     save: 'save',
+    // The base price line; the dates are the ones src/priceList.js uses.
+    priceOn: 'Price on',
+    dates: { '2026-09-10': '10\u00a0Sep\u00a02026', '2026-10-08': '8\u00a0Oct\u00a02026' },
+    baseNote: 'The earlier prices are shown because Croatian law requires it, even when nothing has changed. A newer service shows the price it started at.',
     quote: 'Project-based — get in touch for a quote.',
     note: 'Your first call or meeting is free. It’s simply a chance to talk, see if we click, and figure out what you need.',
     packages: {
@@ -160,7 +164,7 @@ export default {
       two: '2 people',
       threePlus: '3 or more',
     },
-    // Rendered in this order. The figures are in src/sections/Rates.jsx,
+    // Rendered in this order. The figures are in src/priceList.js, by way of Rates.jsx,
     // keyed by the same ids.
     items: {
       tutoring: { name: 'School English or Croatian tutoring' },
@@ -214,6 +218,7 @@ export default {
   },
 
   footer: {
+    priceList: 'Price list (XML, in Croatian)',
     exploreLabel: 'Explore',
     contactLabel: 'Get in touch',
   },

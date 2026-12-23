@@ -8,6 +8,9 @@ import path from 'node:path'
 import { chromium } from 'playwright'
 import { DIST, site, loadPage, pageUrl, nodeOfType, graphNodes, typesOf, textOf, norm, cssFiles, localTarget, isFile, serveDist } from './lib.mjs'
 import { site as info } from '../src/siteInfo.js'
+import { priceList } from '../src/priceList.js'
+import en from '../src/i18n/en.js'
+import hr from '../src/i18n/hr.js'
 import { palette } from '../src/palette.js'
 import { LANGS, localePath, localeTag, localeHref, otherLang } from '../src/i18n/locales.js'
 
@@ -169,6 +172,47 @@ describe('page: Word & Riječ', () => {
     const hr = pages.find((pg) => pg.lang === 'hr').document
     assert.ok(hr.querySelector('link[rel="preload"][href*="latin-ext"]'), 'the latin-ext display font is not preloaded')
     assert.match(textOf(hr.body), /[čćšžđ]/, 'the Croatian page has no Croatian letters')
+  })
+
+  // NN 132/2026: the XML price file (item 1584) and the base price beside each price (item 1583).
+  test('W19 the XML price list has the prescribed fields, in order, and the prices in priceList.js', () => {
+    const xml = readFileSync(path.join(DIST, 'cjenik/cjenik.xml'), 'utf8')
+    const listed = [...xml.matchAll(/<usluga>([\s\S]*?)<\/usluga>/g)].map((m) =>
+      [...m[1].matchAll(/<(\w+)(?: valuta="EUR")?>([^<]*)<\/\1>/g)].map((f) => [f[1], f[2]]))
+    assert.deepEqual(listed, priceList.map((s) => [
+      ['naziv', s.naziv],
+      ['maloprodajna_cijena', s.price.toFixed(2)],
+      ['poseban_oblik_prodaje', 'ne'],
+      ['bazna_cijena', s.base.toFixed(2)],
+    ]))
+  })
+
+  test('W20 the XML is also published under its prescribed name, which the download uses', () => {
+    const named = path.join(DIST, 'cjenik/arhiva', info.priceListName)
+    assert.ok(isFile(named), `${named} is missing`)
+    assert.equal(readFileSync(named, 'utf8'), readFileSync(path.join(DIST, 'cjenik/cjenik.xml'), 'utf8'))
+    for (const { path: p, document } of pages) {
+      const link = document.querySelector('footer a[href$="cjenik/cjenik.xml"]')
+      assert.equal(link?.getAttribute('download'), info.priceListName, p)
+    }
+  })
+
+  test('W21 every listed price is on the rate card, followed by its base price and that price\'s date', () => {
+    for (const { lang, path: p, document } of pages) {
+      const { priceOn, dates } = { en, hr }[lang].rates
+      // A base price line sits in the same element as its price, which comes first there.
+      const pairs = [...document.querySelectorAll('#rates span')]
+        .map((el) => [el, norm(textOf(el)).match(new RegExp(`^${priceOn} (.+): €(\\d+)$`))])
+        .filter(([, m]) => m)
+        .map(([el, [, date, base]]) => `${textOf(el.parentElement).match(/€(\d+)/)[1]} ${date} ${base}`)
+      const want = priceList.map((s) => `${s.price} ${norm(dates[s.baseDate ?? '2026-09-10'])} ${s.base}`)
+      assert.deepEqual([...new Set(pairs)].sort(), [...new Set(want)].sort(), p)
+      assert.equal(pairs.length, priceList.length + 2, `${p}: the two hourly headlines repeat a price, and everything else appears once`)
+    }
+  })
+
+  test('W22 the price list\'s file name has the client\'s registration number and address', () => {
+    assert.match(info.priceListName, /^\d{8,11}_(?!.*ADRESA).+_USLUGE_\d+_\d{8}_\d{4}\.xml$/, 'still a placeholder: do not deploy')
   })
 })
 

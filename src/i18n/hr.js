@@ -149,6 +149,10 @@ export default {
     from: 'od',
     perCard: 'po kartici',
     save: 'ušteda',
+    // The base price line; the dates are the ones src/priceList.js uses.
+    priceOn: 'Cijena na',
+    dates: { '2026-09-10': '10.\u00a09.\u00a02026.', '2026-10-08': '8.\u00a010.\u00a02026.' },
+    baseNote: 'Bazna cijena je cijena koja je vrijedila 10.\u00a09.\u00a02026., a za novije usluge na dan kad su uvedene. Ističe se i kad se cijena nije promijenila.',
     quote: 'Po dogovoru — javite se za ponudu.',
     note: 'Prvi poziv ili susret je besplatan. To je jednostavno prilika da popričamo, vidimo odgovaramo li si i zajedno ustanovimo što vam treba.',
     packages: {
@@ -210,6 +214,7 @@ export default {
   },
 
   footer: {
+    priceList: 'Cjenik (XML)',
     exploreLabel: 'Istražite',
     contactLabel: 'Kontakt',
   },

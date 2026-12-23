@@ -141,7 +141,7 @@ renders `undefined` as nothing, so without the check a typo in `hr.js` would shi
 silently empty heading. There is no typechecker here to catch it any other way.
 
 Lists that pair text with something non-textual are keyed by **id, not index** — `services.items.tutoring`
-lines up with the icon in `Services.jsx` and `rates.items.editing` with the figure in `Rates.jsx`. Do not
+lines up with the icon in `Services.jsx` and `rates.items.editing` with its entry in `Rates.jsx`. Do not
 turn them back into parallel arrays; the first reorder would silently mis-pair them.
 
 ### What is translated, and what is not
@@ -420,12 +420,42 @@ only what is not text.
 | The step **numerals** (`01`–`03`) | `numerals` in `src/sections/Approach.jsx` |
 | Testimonials | `testimonials.quotes` in each dictionary |
 | Rate names and units | `rates.items` in each dictionary |
-| **Prices** | the `prices` map in `src/sections/Rates.jsx`, keyed by the same ids |
+| **Prices** | `src/priceList.js`; which price goes where on the card is `services` in `src/sections/Rates.jsx`. See **Price list** |
 | Questions and answers | `faq.items` in each dictionary |
 | `<title>`, meta description, Open Graph, JSON-LD | `meta` in each dictionary, rendered by `src/components/Seo.jsx` |
 
 Section IDs, used by every anchor link: `#home` `#services` `#about` `#approach` `#testimonials` `#rates`
 `#faq` `#contact` `#footer`.
+
+## Price list
+
+Two duties since 2026-11-17, both from NN 132/2026, both fed by **`src/priceList.js`**:
+
+1. **An XML file for machines** (item 1584): `public/cjenik/cjenik.xml`, linked from the footer. Name, retail price,
+   special-offer yes/no, base price, in that order. The address never changes.
+2. **The base price beside each price customers see** (item 1583): `<BasePrice>` in `Rates.jsx`. It is shown even when
+   nothing has changed. The regulation makes it optional in online advertising, but the Act (art. 7(8)) reads stricter,
+   so we show it. Writing & copy is quoted per project, which is exempt.
+
+**The base price** is the price on 2026-09-10 or, for a service first offered later, its launch price with that date
+(`baseDate`, whose wording is `rates.dates` in each dictionary). **None of ours are confirmed by her.** This repo starts on
+2026-09-14, so it cannot show the September prices. Group lessons and the €7 editing rate carry 2026-10-08, the day they
+appeared here.
+
+**The prescribed file name** is `site.priceListName` in `src/siteInfo.js`: registration number, kind of sales place,
+address, its designation, USLUGE, sequence number, `YYYYMMDD_HHMM`. The number is the matični broj for a sole trader and
+the OIB for a company; how she is registered is not known. The download uses the name, and an identical copy of the file
+is kept under it in `public/cjenik/arhiva/`. **`MATICNI_BROJ` and `ADRESA` are placeholders, and test W22 fails until they
+are filled in (rename the copy too). Deploys do not wait for tests, so do not merge to `main` before that.**
+
+**To change a price** (live by 11:00 that day):
+1. Change `price` in `src/priceList.js`. Leave `base` and `baseDate` alone.
+2. Make the same change in `cjenik.xml`.
+3. Raise the sequence number and timestamp in `priceListName`, and copy `cjenik.xml` to `arhiva/` under that name.
+4. Link the replaced file beside the current one for 15 days. After that, delete the link and the file.
+5. Check `per` and `saving` in `Rates.jsx`, which are typed by hand.
+
+Tests W19–W22 check all but the last step.
 
 ## Adding photos
 
@@ -593,7 +623,7 @@ The site owner picked **1, 2, 4 and 6** for use. 3 and 5 still render but were n
   `zoom: 2` on `<html>` with a doubled window; the `layout.css.devPixelsPerPx` pref is ignored by
   `--screenshot`.
 - **The copy is duplicated, not imported** — it lives in the `T` dict in the script, copied verbatim from
-  the dictionaries and `Rates.jsx`. When she changes copy or a price on the site, update `T` and rerun, or
+  the dictionaries and `src/priceList.js`. When she changes copy or a price on the site, update `T` and rerun, or
   the posters go stale.
 - **The same content rules apply.** Nothing in `T` may be written on her behalf. The testimonials and
   `site.location` are not used on any poster. The Croatian
@@ -621,8 +651,8 @@ Assume everything is, unless it is in this list of things that are real:
   invented layout filler; that label was superseded by this confirmation. Any new quote must likewise be
   a real one, supplied in both languages.
 - **The About portrait** of Rebekah, supplied by the client.
-- **Rates.** The figures in the `prices` map in `Rates.jsx` are hers: tutoring €15/h with 5- and 10-session
-  blocks; language lessons in two subsections (`sections` in the map) — individual €30/h with blocks and
+- **Rates.** The figures in `src/priceList.js` are hers: tutoring €15/h with 5- and 10-session
+  blocks; language lessons in two subsections (`sections` in `Rates.jsx`) — individual €30/h with blocks and
   savings, group €20/h for 2 people and €15/h for 3 or more; proofreading from €7 per standard page
   (`kartica`); copy quoted per project. "Academic English & writing" was removed at her request on
   2026-10-08. She did not say whether the group prices are per person, so the page does not either. The
@@ -634,7 +664,12 @@ Assume everything is, unless it is in this list of things that are real:
 sentence "Trenutno živim i radim na Braču." (end of the first paragraph, both languages) and the rate labels `Individualni satovi`, `Grupni satovi`,
 `2 osobe`, `3 ili više osoba`, `od … po kartici`. Replace them with her wording when she sends it.
 
+**Drafted here on 2026-12-14 and awaiting her check:** the base price lines (`rates.priceOn`, `dates`, `baseNote`), the
+footer's price list link, and the Croatian service names in `src/priceList.js`.
+
 Still missing or provisional:
+
+- **The price list's registration number, address and base prices.** See **Price list**; do not deploy before they are in.
 
 - **`src/siteInfo.js`** — the email (`rebekahberkovic@gmail.com`) is real. No phone number and no social links; the
   footer and the contact section hide those fields while they are empty, so leaving them blank is safe.
